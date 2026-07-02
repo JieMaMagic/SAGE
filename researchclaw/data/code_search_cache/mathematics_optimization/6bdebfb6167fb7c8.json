@@ -1,0 +1,47 @@
+{
+  "api_patterns": [
+    "from scipy.optimize import minimize\nres = minimize(fun, x0, method='Nelder-Mead', options={'maxfev': budget, 'xatol': 1e-8, 'fatol': 1e-8})",
+    "from scipy.optimize import minimize\nres = minimize(fun, x0, method='Powell', options={'maxfev': budget, 'xtol': 1e-8, 'ftol': 1e-8})",
+    "import cma\nes = cma.CMAEvolutionStrategy(x0, sigma0, {'maxfevals': budget, 'verbose': -9})\nes.optimize(fun)\nxbest, fbest = es.result.xbest, es.result.fbest",
+    "import numpy as np\nrng = np.random.default_rng(seed)\nx0 = rng.uniform(low, high, size=dim)",
+    "import time\nt0 = time.perf_counter()\nres = minimize(fun, x0, method=method)\nelapsed = time.perf_counter() - t0",
+    "class Counter:\n    def __init__(self, f): self.f, self.n = f, 0\n    def __call__(self, x):\n        self.n += 1\n        return self.f(x)"
+  ],
+  "file_structure": {
+    "objectives.py": "Non-convex synthetic test functions (Rastrigin, Rosenbrock, Ackley, Griewank, Levy)",
+    "optimizers.py": "Wrappers around scipy minimize (Nelder-Mead, Powell) and cma.CMAEvolutionStrategy",
+    "run_experiment.py": "Main loop over (objective, dim, optimizer, seed) running fixed-budget trials",
+    "analyze.py": "Aggregates per-trial CSV into success rate, median f*, runtime statistics",
+    "config.yaml": "Budgets, dimensions, seeds, success thresholds per objective"
+  },
+  "evaluation_patterns": [
+    "# success rate: fraction of seeds where (f_best - f_star) < tol",
+    "success = np.mean([(r['fbest'] - f_star) < tol for r in trials])",
+    "# report median and IQR of final objective across seeds",
+    "med, q25, q75 = np.median(fbests), np.percentile(fbests, 25), np.percentile(fbests, 75)",
+    "# wall-clock runtime per evaluation budget",
+    "runtime_per_eval = elapsed / n_evals",
+    "# results saved as long-format CSV: optimizer, objective, dim, seed, fbest, nfev, time, success"
+  ],
+  "library_versions": {
+    "numpy": ">=1.24",
+    "scipy": ">=1.11",
+    "cma": ">=3.3.0",
+    "pandas": ">=2.0",
+    "matplotlib": ">=3.7",
+    "pyyaml": ">=6.0"
+  },
+  "repos": [],
+  "queries": [
+    "scipy minimize Nelder-Mead Powell benchmark",
+    "CMA-ES scipy comparison non-convex",
+    "pycma optimizer benchmark numpy",
+    "gradient-free optimization benchmark synthetic functions",
+    "scipy.optimize Rosenbrock Rastrigin comparison",
+    "optimization benchmark python",
+    "convex optimization scipy"
+  ],
+  "_cached_at": 1781063208.2307892,
+  "_domain_id": "mathematics_optimization",
+  "_topic_hash": "6bdebfb6167fb7c8"
+}

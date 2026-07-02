@@ -1,0 +1,48 @@
+{
+  "api_patterns": [
+    "from gopigo import *",
+    "import struct",
+    "import os",
+    "import sys",
+    "import platform",
+    "import time",
+    "import socket",
+    "import re",
+    "import json",
+    "import urllib2"
+  ],
+  "file_structure": {
+    "setup_usb": "detected function/class",
+    "send_cmd": "detected function/class",
+    "led": "detected function/class",
+    "send_move": "detected function/class",
+    "run_command": "detected function/class",
+    "build_pd_actuator_config": "detected function/class",
+    "build_pd_with_clamping_and_delay": "detected function/class",
+    "construct_articulation_actuators": "detected function/class",
+    "construct_articulation_actuators_non_ideal": "detected function/class",
+    "drive_to_target": "detected function/class",
+    "control_robot_with_keyboard": "detected function/class",
+    "main": "detected function/class",
+    "VRobotLink": "detected function/class",
+    "RobotLink": "detected function/class",
+    "VRobotTool": "detected function/class",
+    "RobotTool": "detected function/class",
+    "VRobotBase": "detected function/class",
+    "Drone": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "arc-bench ml20: classical forecaster robustness gymnasium",
+    "robotics & control python example",
+    "gymnasium example tutorial python",
+    "mujoco example tutorial python",
+    "mujoco python control",
+    "robot learning gymnasium"
+  ],
+  "_cached_at": 1781091310.241127,
+  "_domain_id": "robotics_control",
+  "_topic_hash": "68f6633fdbac30e7"
+}

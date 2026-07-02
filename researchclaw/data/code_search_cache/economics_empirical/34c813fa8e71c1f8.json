@@ -1,0 +1,36 @@
+{
+  "api_patterns": [
+    "import pandas as pd",
+    "from sktime.transformations.base import BaseTransformer",
+    "from llm_consortium import create_consortium",
+    "import jwt, hashlib, time",
+    "from functools import wraps",
+    "from flask import request, jsonify, g",
+    "from pathlib import Path",
+    "import warnings",
+    "from mcf.example_data import example_data",
+    "from mcf.mcf_main import ModifiedCausalForest"
+  ],
+  "file_structure": {
+    "HPFilter": "detected function/class",
+    "cns_quick_answer": "detected function/class",
+    "cns_deep_research": "detected function/class",
+    "cns_all_models": "detected function/class",
+    "cns_rank_code_review": "detected function/class",
+    "process_upload": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "arc-bench ml14: comparing split-conformal, mondrian statsmodels",
+    "empirical economics python example",
+    "statsmodels example tutorial python",
+    "linearmodels example tutorial python",
+    "statsmodels regression example",
+    "panel data python"
+  ],
+  "_cached_at": 1781090648.721409,
+  "_domain_id": "economics_empirical",
+  "_topic_hash": "34c813fa8e71c1f8"
+}

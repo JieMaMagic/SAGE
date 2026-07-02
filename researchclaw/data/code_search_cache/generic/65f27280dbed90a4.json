@@ -1,0 +1,46 @@
+{
+  "api_patterns": [
+    "# Basic non-parametric bootstrap with percentile CI\nimport numpy as np\nsimulations = []\nfor _ in range(n_resamples):\n    sample = np.random.choice(data, size=len(data), replace=True)\n    simulations.append(np.mean(sample))\nsimulations.sort()\nlo, hi = np.percentile(simulations, [2.5, 97.5])",
+    "# Using scipy.stats.bootstrap for BCa intervals\nfrom scipy.stats import bootstrap\nres = bootstrap((data,), np.mean, n_resamples=10000, confidence_level=0.95, method='BCa')\nci_low, ci_high = res.confidence_interval.low, res.confidence_interval.high",
+    "# Using arch.bootstrap for IID bootstrap\nimport arch.bootstrap\nbs = arch.bootstrap.IIDBootstrap(data)\nci = bs.conf_int(np.mean, reps=1000, method='bca', size=0.95)",
+    "# Generating skewed and heavy-tailed test distributions\nimport numpy as np\nrng = np.random.default_rng(42)\nnormal_data = rng.normal(0, 1, size=n)\nskewed_data = rng.lognormal(0, 1, size=n)\nheavy_data = rng.standard_t(df=3, size=n)",
+    "# Coverage simulation loop\ncoverage_count = 0\nfor trial in range(n_trials):\n    sample = rng.choice(population, size=n, replace=False)\n    lo, hi = bootstrap_ci(sample)\n    if lo <= true_param <= hi:\n        coverage_count += 1\ncoverage = coverage_count / n_trials",
+    "# Percentile, basic, and BCa CI computation from bootstrap replicates\ntheta_hat = func(data)\nboot_stats = np.array([func(rng.choice(data, len(data), replace=True)) for _ in range(B)])\npercentile_ci = np.percentile(boot_stats, [2.5, 97.5])\nbasic_ci = (2*theta_hat - percentile_ci[1], 2*theta_hat - percentile_ci[0])"
+  ],
+  "file_structure": {
+    "bootstrap.py": "Core bootstrap resampling functions (percentile, basic, BCa methods)",
+    "distributions.py": "Functions to generate light-tailed (normal), skewed (lognormal, gamma), and heavy-tailed (t, Pareto, Cauchy) samples",
+    "simulation.py": "Monte Carlo coverage simulation loop varying sample size, distribution, and CI method",
+    "metrics.py": "Coverage rate, CI width, and shape (left/right miscoverage) calculations",
+    "plots.py": "Coverage vs sample size plots across distributions and methods",
+    "main.py": "Experiment driver that runs all configurations and saves results",
+    "config.py": "Experiment parameters (n_trials, n_resamples, sample sizes, distributions)"
+  },
+  "evaluation_patterns": [
+    "# Coverage rate: fraction of trials where CI contains true parameter",
+    "# Report nominal vs empirical coverage (e.g., 95% nominal -> measured rate)",
+    "# Mean CI width as efficiency measure",
+    "# Left/right tail miscoverage rates to detect asymmetry under skewness",
+    "# Tabulate results by (distribution, sample_size, method) and plot coverage vs n"
+  ],
+  "library_versions": {
+    "numpy": ">=1.24",
+    "scipy": ">=1.11",
+    "arch": ">=6.0",
+    "matplotlib": ">=3.7",
+    "pandas": ">=2.0"
+  },
+  "repos": [],
+  "queries": [
+    "scipy bootstrap confidence interval coverage",
+    "numpy bootstrap resampling simulation",
+    "bootstrap percentile BCa python",
+    "heavy tailed distribution bootstrap experiment",
+    "coverage probability simulation pandas matplotlib",
+    "scientific computing python",
+    "computational experiment"
+  ],
+  "_cached_at": 1781607750.133612,
+  "_domain_id": "generic",
+  "_topic_hash": "65f27280dbed90a4"
+}

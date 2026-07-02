@@ -1,0 +1,43 @@
+{
+  "api_patterns": [
+    "from typing import Optional, Sequence, Text",
+    "import gin",
+    "import tensorflow as tf",
+    "from tf_agents.agents import data_converter",
+    "from tf_agents.agents import tf_agent",
+    "from tf_agents.bandits.policies import bernoulli_thompson_sampling_policy as bernoulli_policy",
+    "from tf_agents.policies import utils as policy_utilities",
+    "from tf_agents.typing import types",
+    "from tf_agents.utils import common",
+    "from tf_agents.utils import nest_utils"
+  ],
+  "file_structure": {
+    "BernoulliBanditVariableCollection": "detected function/class",
+    "BernoulliThompsonSamplingAgent": "detected function/class",
+    "_beta_draw": "detected function/class",
+    "_argmax": "detected function/class",
+    "Bandit": "detected function/class",
+    "experiment": "detected function/class",
+    "simulation": "detected function/class",
+    "Bernoulli": "detected function/class",
+    "ChoixUniforme": "detected function/class",
+    "MoyenneEmpirique": "detected function/class",
+    "UCB1": "detected function/class",
+    "main": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "multi-armed bandit epsilon-greedy UCB1 numpy",
+    "thompson sampling bernoulli bandit python",
+    "exp3 algorithm non-stationary bandit",
+    "bandit regret simulation matplotlib",
+    "bandit benchmark gaussian bernoulli arms",
+    "scientific computing python",
+    "computational experiment"
+  ],
+  "_cached_at": 1781527955.981477,
+  "_domain_id": "generic",
+  "_topic_hash": "882aea2ba7698236"
+}

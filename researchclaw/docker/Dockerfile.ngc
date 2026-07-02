@@ -1,0 +1,81 @@
+# ResearchClaw experiment sandbox — built on a locally-present NGC PyTorch image
+# (avoids pulling nvidia/cuda from Docker Hub). Adds the rc-entrypoint.sh entry
+# layer + a broader scientific stack covering ML / stats / vision / RL / quantum
+# / biology / chemistry / NLP.
+#
+# Base provides: python3.8, torch 2.0.0a0 (CUDA), torchvision, numpy, scipy,
+#                sklearn, pandas, matplotlib, networkx, seaborn, xgboost, PIL.
+#
+# Build (through the host Clash proxy, shared via --network host):
+#   docker build --network host \
+#     --build-arg HTTP_PROXY=http://127.0.0.1:7890 \
+#     --build-arg HTTPS_PROXY=http://127.0.0.1:7890 \
+#     -f researchclaw/docker/Dockerfile.ngc \
+#     -t researchclaw/experiment:ext researchclaw/docker/
+FROM harbor.platform.baai-inner.ac.cn/airs-user/31c436a5-409f-4936-9f6f-8ff7561a796d/ngc-pytorch-2303:flageval-refine
+
+# --- proxy passed at build time (pip honours HTTP(S)_PROXY env automatically) ---
+ARG HTTP_PROXY=""
+ARG HTTPS_PROXY=""
+ARG http_proxy=""
+ARG https_proxy=""
+
+# --- ResearchClaw entry layer (the actual entrypoint fix) ---
+COPY entrypoint.sh /usr/local/bin/rc-entrypoint.sh
+RUN chmod +x /usr/local/bin/rc-entrypoint.sh
+
+# --- pip mirror: Tsinghua (fast + reliable in CN; used at build time AND by the
+#     runtime entrypoint's phase-0 `pip install`). The NGC base ships a site-level
+#     /usr/pip.conf (pypi.org) that outranks /etc/pip.conf, so force it via pip env
+#     vars (highest precedence) AND overwrite every pip config file. ---
+ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+ENV PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+ENV PIP_EXTRA_INDEX_URL=https://pypi.ngc.nvidia.com
+RUN P='[global]\nindex-url = https://pypi.tuna.tsinghua.edu.cn/simple\nextra-index-url = https://pypi.ngc.nvidia.com\ntrusted-host = pypi.tuna.tsinghua.edu.cn pypi.ngc.nvidia.com\n'; \
+    printf "$P" | tee /etc/pip.conf /usr/pip.conf /etc/xdg/pip/pip.conf /root/.config/pip/pip.conf /root/.pip/pip.conf >/dev/null
+
+# --- protect the special NGC torch builds: pip must never reinstall them ---
+RUN printf 'torch==2.0.0a0+1767026\ntorchvision==0.15.0a0\n' > /opt/rc-constraints.txt
+
+# --- upgrade pip so the runtime entrypoint's `pip install --break-system-packages`
+#     works (NGC ships pip 21.2.4 which predates that flag). Cap <25 to keep py3.8. ---
+RUN python3 -m pip install --upgrade "pip<25" || echo "WARN: pip upgrade failed"
+
+# --- extended scientific stack ---------------------------------------------
+# Each package installed independently so one failure does not abort the build;
+# all pins are python-3.8 compatible. Constraints keep torch/torchvision frozen.
+RUN set -u; \
+    for pkg in \
+        "statsmodels==0.13.5" \
+        "scikit-image==0.19.3" \
+        "einops" \
+        "h5py" \
+        "gymnasium==0.29.1" \
+        "biopython" \
+        "rdkit-pypi" \
+        "qiskit" \
+        "qiskit-aer" \
+        "pyscf" \
+        "transformers==4.39.3" \
+        "datasets==2.18.0" \
+        "accelerate==0.27.2" \
+        "tokenizers" \
+        "safetensors" \
+        "timm==0.9.16" \
+        "torchdiffeq" \
+        "peft==0.10.0" \
+        "bitsandbytes==0.42.0" \
+    ; do \
+        echo "==== installing $pkg ===="; \
+        pip install --no-cache-dir -c /opt/rc-constraints.txt "$pkg" \
+            || echo "WARN: failed to install $pkg"; \
+    done; \
+    echo "==== extended stack install pass complete ===="
+
+# NOTE: torchaudio is intentionally NOT installed — its compiled extension is
+# ABI-incompatible with this image's NGC custom torch build (2.0.0a0+1767026)
+# and fails to import (OSError). Do not re-add without a matching NGC build.
+
+WORKDIR /workspace
+ENTRYPOINT ["/usr/local/bin/rc-entrypoint.sh"]
+CMD ["main.py"]

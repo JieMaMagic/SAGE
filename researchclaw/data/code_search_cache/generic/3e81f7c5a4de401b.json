@@ -1,0 +1,50 @@
+{
+  "api_patterns": [
+    "import pandas as pd",
+    "import numpy as np",
+    "import tensorflow as tf",
+    "import keras",
+    "from keras import layers",
+    "from keras import ops",
+    "import matplotlib.pyplot as plt",
+    "from IPython import display",
+    "from jiwer import wer",
+    "from __future__ import absolute_import, print_function"
+  ],
+  "file_structure": {
+    "encode_single_sample": "detected function/class",
+    "CTCLoss": "detected function/class",
+    "build_model": "detected function/class",
+    "decode_batch_predictions": "detected function/class",
+    "CallbackEval": "detected function/class",
+    "readfile": "detected function/class",
+    "makeURL": "detected function/class",
+    "getdata_fred": "detected function/class",
+    "index_delta_secs": "detected function/class",
+    "resample_main": "detected function/class",
+    "is_interactive_notebook": "detected function/class",
+    "show_example": "detected function/class",
+    "execute_example": "detected function/class",
+    "DummyOptimizer": "detected function/class",
+    "DummyScheduler": "detected function/class",
+    "WebSearchTool": "detected function/class",
+    "CodeInterpreterTool": "detected function/class",
+    "safe_open": "detected function/class",
+    "DataAnalysisTool": "detected function/class",
+    "ResearchAssistantTool": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "benchmarking classical optimizers (spsa, cobyla, numpy",
+    "generic computational research python example",
+    "numpy example tutorial python",
+    "scipy example tutorial python",
+    "scientific computing python",
+    "computational experiment"
+  ],
+  "_cached_at": 1781738617.324179,
+  "_domain_id": "generic",
+  "_topic_hash": "3e81f7c5a4de401b"
+}

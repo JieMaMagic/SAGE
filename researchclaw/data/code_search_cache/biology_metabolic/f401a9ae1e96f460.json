@@ -1,0 +1,48 @@
+{
+  "api_patterns": [
+    "import cobra\nfrom cobra.flux_analysis import parsimonious\nmodel = cobra.io.read_sbml_model(sbml_path)\nsolution = model.optimize()\nprint(solution.objective_value)",
+    "from cobra.flux_analysis import pfba\npfba_solution = pfba(model)\nprint(pfba_solution.fluxes)",
+    "from cobra.flux_analysis import flux_variability_analysis\nfva_result = flux_variability_analysis(model, fraction_of_optimum=0.9, loopless=True)\nprint(fva_result.head())",
+    "# Loopless FBA\nfrom cobra.flux_analysis.loopless import loopless_solution\nloopless_sol = loopless_solution(model)\nprint(loopless_sol.fluxes)",
+    "# Configure solver tolerances\nmodel.solver = 'glpk'\nmodel.tolerance = 1e-6\nsolution = model.optimize()",
+    "# Benchmark timing\nimport timeit\nstart = timeit.default_timer()\nsolution = model.optimize()\nelapsed = timeit.default_timer() - start\nprint(f'FBA time: {elapsed:.3f}s')",
+    "# Load E. coli core model\nfrom cobra.io import load_model\nmodel = load_model('iJO1366')  # or 'e_coli_core'",
+    "# Identify blocked reactions via FVA\nblocked = fva_result[(fva_result['minimum'].abs() < 1e-9) & (fva_result['maximum'].abs() < 1e-9)]"
+  ],
+  "file_structure": {
+    "run_fba.py": "Load SBML model, run FBA/pFBA/FVA, report objective and fluxes",
+    "benchmark.py": "Time and compare FBA vs pFBA vs loopless FVA across models",
+    "constants.py": "Centralized thresholds (ZERO_FLUX=1e-6, BLOCKED_REACTION=1e-9, MIN_GROWTH=1e-6)",
+    "model_io.py": "Model loading, medium extraction, and validation utilities",
+    "analysis.py": "Compute summary statistics (active reactions, blocked, flux distributions)",
+    "report.py": "Format results as pandas DataFrames and export to CSV/JSON"
+  },
+  "evaluation_patterns": [
+    "# Compare FBA methods by objective value and runtime\nresults = {'method': [], 'objective': [], 'time_s': [], 'n_active': []}\nfor name, fn in [('FBA', lambda m: m.optimize()), ('pFBA', pfba), ('loopless', loopless_solution)]:\n    t0 = timeit.default_timer()\n    sol = fn(model)\n    results['method'].append(name)\n    results['objective'].append(sol.objective_value)\n    results['time_s'].append(timeit.default_timer() - t0)\n    results['n_active'].append((sol.fluxes.abs() > 1e-6).sum())\ndf = pd.DataFrame(results)",
+    "# Report flux distribution statistics\nactive = (solution.fluxes.abs() > FBA.ZERO_FLUX).sum()\ntotal_flux = solution.fluxes.abs().sum()\nprint(f'Active reactions: {active}, Total |flux|: {total_flux:.2f}')",
+    "# FVA range summary\nfva_df['range'] = fva_df['maximum'] - fva_df['minimum']\nvariable = (fva_df['range'] > 1e-6).sum()\nblocked = ((fva_df['minimum'].abs() < 1e-9) & (fva_df['maximum'].abs() < 1e-9)).sum()",
+    "# Reproducibility: log solver, version, seed\nlogger.info(f'COBRApy {cobra.__version__}, solver={model.solver.interface.__name__}')"
+  ],
+  "library_versions": {
+    "cobra": ">=0.29.0",
+    "python": ">=3.9",
+    "numpy": ">=1.24",
+    "pandas": ">=2.0",
+    "optlang": ">=1.7",
+    "glpk": "latest",
+    "matplotlib": ">=3.7"
+  },
+  "repos": [],
+  "queries": [
+    "cobra pFBA loopless FVA ecoli",
+    "cobrapy flux balance analysis benchmark",
+    "cobra escher pandas flux visualization",
+    "ecoli core model cobrapy example",
+    "loopless FVA pFBA comparison python",
+    "cobrapy flux balance analysis",
+    "bigg model genome-scale metabolic"
+  ],
+  "_cached_at": 1781722795.948073,
+  "_domain_id": "biology_metabolic",
+  "_topic_hash": "f401a9ae1e96f460"
+}

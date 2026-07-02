@@ -1,0 +1,177 @@
+# =============================================================================
+# Example SAGE configuration.
+# Copy this file, set your LLM endpoint (llm.base_url) and provide API keys via
+# the environment variables named in llm.api_key_env, then run:
+#   researchclaw run -c config.example.yaml -t "<your topic>" -o runs/example --auto-approve
+# =============================================================================
+
+project:
+  name: "mhfa-ML01-smoke"
+  mode: "full-auto"
+
+research:
+  # ARC-Bench ML01 topic (Dropout regularization on shallow tabular MLPs)
+  topic: >-
+    Comparing dropout regularization strategies (standard, spatial, variational)
+    for preventing overfitting in shallow MLPs on tabular classification benchmarks
+  domains:
+    - "machine-learning"
+    - "regularization"
+  daily_paper_count: 10
+  quality_threshold: 3.0          # relaxed for a smoke run
+  graceful_degradation: true
+
+runtime:
+  timezone: "Asia/Shanghai"
+  max_parallel_tasks: 2
+  approval_timeout_hours: 24
+  retry_limit: 2
+
+notifications:
+  channel: "console"
+  target: ""
+  on_stage_start: true
+  on_stage_fail: true
+  on_gate_required: true
+
+knowledge_base:
+  backend: "markdown"
+  root: "docs/kb"
+
+openclaw_bridge:
+  use_cron: false
+  use_message: false
+  use_memory: false
+  use_sessions_spawn: false
+  use_web_fetch: false
+  use_browser: false
+
+llm:
+  provider: "openai-compatible"
+  base_url: "https://YOUR_LLM_ENDPOINT/v1"
+  api_key: "<REDACTED:OPENAI_API_KEY set via env>"
+  api_key_env: "OPENAI_API_KEY"
+  primary_model: "claude-opus-4-7"
+  fallback_models:
+    - "claude-opus-4-7"
+  wire_api: "chat_completions"
+  timeout_sec: 600
+
+web_search:
+  enabled: true
+  enable_scholar: true
+  enable_pdf_extraction: true
+  max_web_results: 8
+  max_scholar_results: 8
+  tavily_api_key: "<REDACTED:TAVILY_API_KEY set via env>"
+
+security:
+  hitl_required_stages: []
+  allow_publish_without_approval: true
+  redact_sensitive_logs: true
+
+experiment:
+  mode: "sandbox"                 # experiment sandbox; GPU via CUDA_VISIBLE_DEVICES
+  time_budget_sec: 900            # per-iteration wall-clock ceiling
+  max_iterations: 3               # >=2 so a trajectory forms and MHFA can trigger
+  metric_key: "test_accuracy"
+  metric_direction: "maximize"
+
+  sandbox:
+    # Python interpreter used to run generated experiments (Python 3.11 + your sci stack)
+    python_path: "/path/to/your/python"
+    gpu_required: true
+    max_memory_mb: 8192
+
+  docker:
+    image: "researchclaw/experiment:latest"
+    gpu_enabled: true
+    gpu_device_ids: [1]           # <-- pin training to GPU 1
+    memory_limit_mb: 16384
+    shm_size_mb: 2048
+    network_policy: "setup_only"  # network on for phase-0 pip, then cut
+    auto_install_deps: true
+    keep_containers: false
+    container_python: "/usr/bin/python3"
+
+  code_agent:
+    enabled: true
+    architecture_planning: true
+    sequential_generation: true
+    exec_fix_max_iterations: 1
+    hard_validation: false
+
+  figure_agent:
+    enabled: true
+    min_figures: 2
+    max_figures: 5
+    max_iterations: 2
+    output_format: "python"
+    nano_banana_enabled: false
+    strict_mode: false
+    dpi: 200
+    render_timeout_sec: 60
+
+  opencode:
+    enabled: false
+
+# --- MHFA: Multi-Hypothesis Failure Attribution (Stage 14 -> 15) ------------
+mhfa:
+  enabled: true
+  trigger:
+    improvement_threshold: 0.05
+    require_trajectory_length: 2
+  generation:
+    gen_model: ""
+    temperature: 0.7
+    n_suspicions_min: 3
+    n_suspicions_max: 5
+    max_tokens: 8192
+  critic:
+    critic_model: ""
+    temperature: 0.0
+    max_tokens: 8192
+    criticality_thresholds:
+      pivot: 0.8
+      refine: 0.5
+      local: 0.4
+      proceed: 0.4
+      dual_path_secondary: 0.7
+  routing:
+    allow_dual_path: false
+    audit_log: true
+    bias_stage15_decision: true
+  judge:
+    gen_model: ""
+    judge_model: ""
+    temperature: 0.0
+    confidence_floor: 0.6
+    max_retries: 2
+
+# --- TrajPivot trajectory detection (feeds Stage 15 hint alongside MHFA) ----
+decision:
+  trajpivot:
+    enabled: true
+    detection_enabled: true
+    action_enabled: true
+    thresholds:
+      epsilon: 0.01
+      window: 3
+      tau_improve: 0.05
+      volatility: 0.2
+
+prompts:
+  custom_file: ""
+  extra_prompts: {}
+
+hitl:
+  enabled: false
+  mode: "full-auto"
+
+metaclaw_bridge:
+  enabled: false
+
+export:
+  target_conference: "neurips_2025"
+  authors: "Anonymous"
+  bib_file: "references"

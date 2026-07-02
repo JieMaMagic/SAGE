@@ -1,0 +1,35 @@
+{
+  "api_patterns": [
+    "import functools as ft",
+    "from typing import Callable, Dict, List, TypeVar, Union",
+    "import numpy as np",
+    "import numpy.typing as npt",
+    "import hazma.form_factors.vector as vff",
+    "from hazma.form_factors.vector import VectorFormFactorCouplings",
+    "from hazma.form_factors.vector._base import VectorFormFactor",
+    "from hazma.parameters import Qd, Qe, Qu",
+    "from hazma.parameters import charged_pion_mass as _MPI",
+    "from hazma.parameters import electron_mass as _ME"
+  ],
+  "file_structure": {
+    "with_cache": "detected function/class",
+    "VectorMediatorGeV": "detected function/class",
+    "KineticMixingGeV": "detected function/class",
+    "BLGeV": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "Z prime dilepton LHC python",
+    "B-L kinetic mixing Z prime",
+    "dilepton resonance search exclusion contour",
+    "LHC cross section parton luminosity numpy",
+    "Z prime limit recast matplotlib",
+    "dark matter phenomenology python",
+    "simplified model dark matter collider"
+  ],
+  "_cached_at": 1781772484.2423942,
+  "_domain_id": "hep_ph",
+  "_topic_hash": "83058e4cc07d8881"
+}

@@ -1,0 +1,22 @@
+% Minimal jheppub.sty shim (2026-06-18).
+% The repo's `jhep` template emits \usepackage{jheppub} but does not bundle the
+% real JHEP class, and tectonic's package bundle does not contain it, so the
+% paper fails to compile ("File `jheppub.sty' not found"). This shim provides
+% the JHEP author-block macros the generated paper actually uses so it compiles
+% as a plain `article` (content preserved; authentic JHEP styling is not
+% reproduced — drop in the official jheppub.sty for that).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{jheppub}[2026/06/18 minimal JHEP author-block shim]
+\RequirePackage{xspace}
+% JHEP author-block / metadata commands — passthrough / no-op under article.
+\providecommand{\affiliation}[1]{}
+\providecommand{\emailAdd}[1]{}
+\providecommand{\keywords}[1]{}
+\providecommand{\arxivnumber}[1]{}
+\providecommand{\preprint}[1]{}
+\providecommand{\note}[1]{}
+\providecommand{\proceedings}[1]{}
+\providecommand{\dedicated}[1]{}
+\providecommand{\collaboration}[1]{}
+\providecommand{\notoc}{}
+\endinput

@@ -1,0 +1,46 @@
+{
+  "api_patterns": [
+    "import os",
+    "import numpy as np",
+    "import matplotlib.pyplot as plt",
+    "from sklearn import datasets",
+    "from sklearn.cluster import KMeans, DBSCAN",
+    "from sklearn.preprocessing import StandardScaler",
+    "import hdbscan",
+    "import sys",
+    "import torch",
+    "from sklearn.metrics import adjusted_rand_score"
+  ],
+  "file_structure": {
+    "run_synthetic_benchmark": "detected function/class",
+    "_train_mmd_gmm": "detected function/class",
+    "main": "detected function/class",
+    "summarize_summary_csv": "detected function/class",
+    "build_benchmark_report": "detected function/class",
+    "create_dataset": "detected function/class",
+    "load_txt_datasets": "detected function/class",
+    "normalize_cluster_ordering": "detected function/class",
+    "equate_noise": "detected function/class",
+    "brute_force_comparision": "detected function/class",
+    "bench_kmeans_fit": "detected function/class",
+    "bench_hdbscan_fit": "detected function/class",
+    "bench_gmm_fit": "detected function/class",
+    "bench_agglomerative_fit": "detected function/class",
+    "bench_spectral_fit": "detected function/class"
+  },
+  "evaluation_patterns": [],
+  "library_versions": {},
+  "repos": [],
+  "queries": [
+    "sklearn clustering moons circles comparison",
+    "kmeans dbscan hdbscan benchmark synthetic",
+    "spectral clustering make_moons make_blobs",
+    "agglomerative clustering anisotropic blobs sklearn",
+    "clustering algorithms comparison ARI NMI",
+    "scientific computing python",
+    "computational experiment"
+  ],
+  "_cached_at": 1781455311.686587,
+  "_domain_id": "generic",
+  "_topic_hash": "29da046f714ce2de"
+}
